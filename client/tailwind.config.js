@@ -1,33 +1,83 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{vue,js,ts,jsx,tsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{vue,js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
+        ios: {
+          bg: {
+            primary: "#F2F2F7",
+            secondary: "#FFFFFF",
+            tertiary: "#E5E5EA",
+            grouped: "#F2F2F7",
+          },
+          text: {
+            primary: "#000000",
+            secondary: "#8E8E93",
+            tertiary: "#C7C7CC",
+          },
+          blue: {
+            DEFAULT: "#007AFF",
+            light: "#5AC8FA",
+          },
+          gray: {
+            100: "#F2F2F7",
+            200: "#E5E5EA",
+            300: "#D1D1D6",
+            400: "#C7C7CC",
+            500: "#AEAEB2",
+            600: "#8E8E93",
+            700: "#636366",
+            800: "#48484A",
+            900: "#3A3A3C",
+          },
+          yellow: {
+            100: "#FFF9C4",
+            700: "#F57F17",
+          },
+          separator: "#C6C6C8",
+          overlay: "rgba(0, 0, 0, 0.4)",
+        },
         bg: {
-          primary: '#0F1115',
-          secondary: '#161A22',
-          tertiary: '#1C2230'
+          primary: "#F2F2F7",
+          secondary: "#FFFFFF",
+          tertiary: "#E5E5EA",
         },
         text: {
-          primary: '#E6E8EE',
-          secondary: '#A1A6B3'
+          primary: "#000000",
+          secondary: "#8E8E93",
         },
         accent: {
-          DEFAULT: '#4C8DFF',
-          hover: '#3A7BD9'
-        }
+          DEFAULT: "#007AFF",
+          hover: "#0051D5",
+        },
       },
       borderRadius: {
-        'lg': '12px'
+        ios: "12px",
+        "ios-lg": "16px",
+        "ios-xl": "20px",
       },
       boxShadow: {
-        'card': '0 2px 8px rgba(0, 0, 0, 0.3)'
-      }
+        ios: "0 2px 8px rgba(0, 0, 0, 0.08)",
+        "ios-card": "0 1px 3px rgba(0, 0, 0, 0.1)",
+        "ios-elevated": "0 4px 16px rgba(0, 0, 0, 0.12)",
+      },
+      backdropBlur: {
+        ios: "20px",
+      },
+      fontFamily: {
+        sf: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "SF Pro Display",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif",
+        ],
+      },
     },
   },
   plugins: [],
-}
+};
