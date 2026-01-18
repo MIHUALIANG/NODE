@@ -13,3 +13,6 @@ build/
 *~
 server/data/
 server/images/
+temp/
+*.tmp
+*.cache
