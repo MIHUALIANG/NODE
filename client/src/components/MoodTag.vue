@@ -1,9 +1,9 @@
 <template>
   <span
-    class="mood-tag inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium"
+    class="mood-tag inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
     :class="moodClass"
   >
-    <span class="text-xs">{{ moodEmoji }}</span>
+    <span class="text-sm">{{ moodEmoji }}</span>
     <span class="text-xs">{{ moodLabel }}</span>
   </span>
 </template>
@@ -20,39 +20,39 @@ const props = defineProps({
 
 const moodConfig = {
   happy: {
-    label: "开心",
+    label: "Happy",
     emoji: "😊",
-    class: "bg-ios-blue/10 text-ios-blue",
+    class: "bg-primary-blue/10 text-primary-blue",
   },
   calm: {
-    label: "平静",
+    label: "Calm",
     emoji: "😌",
-    class: "bg-ios-blue/10 text-ios-blue",
+    class: "bg-primary-blue/10 text-primary-blue",
   },
   sad: {
-    label: "难过",
+    label: "Sad",
     emoji: "😢",
-    class: "bg-ios-gray-200 text-ios-gray-700",
+    class: "bg-text-secondary/10 text-text-secondary",
   },
   excited: {
-    label: "兴奋",
+    label: "Excited",
     emoji: "🎉",
-    class: "bg-ios-yellow-100 text-ios-yellow-700",
+    class: "bg-accent-yellow/20 text-accent-yellow",
   },
   tired: {
-    label: "疲惫",
+    label: "Tired",
     emoji: "😴",
-    class: "bg-ios-gray-200 text-ios-gray-700",
+    class: "bg-text-secondary/10 text-text-secondary",
   },
   neutral: {
-    label: "平静",
+    label: "Neutral",
     emoji: "😐",
-    class: "bg-ios-gray-200 text-ios-gray-700",
+    class: "bg-text-secondary/10 text-text-secondary",
   },
 };
 
 const moodLabel = computed(() => {
-  return moodConfig[props.mood]?.label || "平静";
+  return moodConfig[props.mood]?.label || "Neutral";
 });
 
 const moodClass = computed(() => {

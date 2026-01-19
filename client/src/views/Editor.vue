@@ -1,13 +1,11 @@
 <template>
-  <div class="editor-view min-h-screen bg-ios-bg-primary">
-    <div
-      class="ios-blur bg-ios-bg-secondary/80 sticky top-0 z-10 border-b border-ios-separator"
-    >
-      <div class="max-w-2xl mx-auto px-4 py-3">
+  <div class="editor-view">
+    <div class="max-w-5xl mx-auto">
+      <header class="mb-6">
         <div class="flex items-center justify-between">
           <button
             @click="goBack"
-            class="flex items-center gap-2 px-4 py-2 text-ios-blue font-medium active:opacity-60 transition-opacity"
+            class="flex items-center gap-2 text-text-secondary hover:text-text-main transition-colors"
           >
             <svg
               class="w-5 h-5"
@@ -18,18 +16,25 @@
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke-width="2"
+                stroke-width="1.5"
                 d="M15 19l-7-7 7-7"
               />
             </svg>
-            取消
+            Back
           </button>
-          <div class="flex items-center gap-2">
+          <h1 class="text-title font-semibold text-text-main">New Entry</h1>
+          <div class="w-16"></div>
+        </div>
+      </header>
+
+      <form @submit.prevent="handleSubmit" class="space-y-6">
+        <div class="finance-card p-6">
+          <div class="flex items-center gap-3 mb-6">
             <div
-              class="w-8 h-8 bg-ios-blue rounded-xl flex items-center justify-center shadow-ios"
+              class="w-10 h-10 rounded-xl bg-primary-blue/10 flex items-center justify-center"
             >
               <svg
-                class="w-5 h-5 text-white"
+                class="w-5 h-5 text-primary-blue"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -37,158 +42,132 @@
                 <path
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                  stroke-width="1.5"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                 />
               </svg>
             </div>
-            <span class="text-xl font-bold text-ios-text-primary"
-              >新建记录</span
-            >
-          </div>
-          <div class="w-20"></div>
-        </div>
-      </div>
-    </div>
-
-    <main class="max-w-2xl mx-auto px-4 py-6">
-      <form @submit.prevent="handleSubmit" class="space-y-6">
-        <div class="ios-card rounded-ios-lg p-4">
-          <div
-            class="flex items-center gap-3 pb-3 border-b border-ios-separator mb-4"
-          >
-            <svg
-              class="w-5 h-5 text-ios-blue"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-              />
-            </svg>
-            <h3 class="text-lg font-semibold text-ios-text-primary">
-              基本信息
+            <h3 class="text-title font-semibold text-text-main">
+              Basic Information
             </h3>
           </div>
 
-          <div class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="space-y-2">
-              <label class="block text-sm font-medium text-ios-text-secondary"
-                >日期</label
-              >
+              <label class="block text-caption text-text-secondary font-medium">
+                Date
+              </label>
               <input
                 v-model="formData.date"
                 type="date"
-                class="ios-input w-full"
+                class="finance-input w-full"
                 required
               />
             </div>
 
             <div class="space-y-2">
-              <label class="block text-sm font-medium text-ios-text-secondary"
-                >标题（可选）</label
+              <label class="block text-caption text-text-secondary font-medium">
+                Type
+              </label>
+              <select
+                v-model="formData.type"
+                class="finance-input w-full appearance-none cursor-pointer"
               >
+                <option value="note">Note</option>
+                <option value="thought">Thought</option>
+                <option value="mood">Mood</option>
+                <option value="idea">Idea</option>
+              </select>
+            </div>
+
+            <div class="space-y-2 md:col-span-2">
+              <label class="block text-caption text-text-secondary font-medium">
+                Title (Optional)
+              </label>
               <input
                 v-model="formData.title"
                 type="text"
-                placeholder="给记录起个标题..."
-                class="ios-input w-full"
+                placeholder="Give your entry a title..."
+                class="finance-input w-full"
               />
             </div>
 
-            <div class="grid grid-cols-2 gap-4">
-              <div class="space-y-2">
-                <label class="block text-sm font-medium text-ios-text-secondary"
-                  >类型</label
-                >
-                <select
-                  v-model="formData.type"
-                  class="ios-input w-full appearance-none cursor-pointer"
-                >
-                  <option value="note">笔记</option>
-                  <option value="thought">想法</option>
-                  <option value="mood">心情</option>
-                  <option value="idea">创意</option>
-                </select>
-              </div>
-
-              <div class="space-y-2">
-                <label class="block text-sm font-medium text-ios-text-secondary"
-                  >心情</label
-                >
-                <select
-                  v-model="formData.mood"
-                  class="ios-input w-full appearance-none cursor-pointer"
-                >
-                  <option value="happy">开心</option>
-                  <option value="calm">平静</option>
-                  <option value="sad">难过</option>
-                  <option value="excited">兴奋</option>
-                  <option value="tired">疲惫</option>
-                  <option value="neutral">平静</option>
-                </select>
-              </div>
+            <div class="space-y-2 md:col-span-2">
+              <label class="block text-caption text-text-secondary font-medium">
+                Mood
+              </label>
+              <select
+                v-model="formData.mood"
+                class="finance-input w-full appearance-none cursor-pointer"
+              >
+                <option value="happy">Happy</option>
+                <option value="calm">Calm</option>
+                <option value="sad">Sad</option>
+                <option value="excited">Excited</option>
+                <option value="tired">Tired</option>
+                <option value="neutral">Neutral</option>
+              </select>
             </div>
           </div>
         </div>
 
-        <div class="ios-card rounded-ios-lg p-4">
-          <div
-            class="flex items-center gap-3 pb-3 border-b border-ios-separator mb-4"
-          >
-            <svg
-              class="w-5 h-5 text-ios-blue"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+        <div class="finance-card p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div
+              class="w-10 h-10 rounded-xl bg-primary-blue/10 flex items-center justify-center"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-              />
-            </svg>
-            <h3 class="text-lg font-semibold text-ios-text-primary">内容</h3>
+              <svg
+                class="w-5 h-5 text-primary-blue"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-title font-semibold text-text-main">Content</h3>
           </div>
 
           <div class="space-y-2">
-            <label class="block text-sm font-medium text-ios-text-secondary"
-              >正文</label
-            >
+            <label class="block text-caption text-text-secondary font-medium">
+              Body
+            </label>
             <textarea
               v-model="formData.content"
               rows="8"
-              placeholder="写下你的想法..."
-              class="ios-input w-full resize-none scrollbar-ios leading-relaxed"
+              placeholder="Write down your thoughts..."
+              class="finance-input w-full resize-none scrollbar-finance leading-relaxed"
               required
             ></textarea>
           </div>
         </div>
 
-        <div class="ios-card rounded-ios-lg p-4">
-          <div
-            class="flex items-center gap-3 pb-3 border-b border-ios-separator mb-4"
-          >
-            <svg
-              class="w-5 h-5 text-ios-blue"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+        <div class="finance-card p-6">
+          <div class="flex items-center gap-3 mb-6">
+            <div
+              class="w-10 h-10 rounded-xl bg-primary-blue/10 flex items-center justify-center"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-              />
-            </svg>
-            <h3 class="text-lg font-semibold text-ios-text-primary">
-              图片（可选）
+              <svg
+                class="w-5 h-5 text-primary-blue"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-title font-semibold text-text-main">
+              Images (Optional)
             </h3>
           </div>
 
@@ -196,7 +175,7 @@
             @click="triggerFileInput"
             @drop.prevent="handleDrop"
             @dragover.prevent
-            class="border-2 border-dashed border-ios-gray-400 rounded-ios p-8 text-center cursor-pointer active:border-ios-blue active:bg-ios-blue/5 transition-all"
+            class="border-2 border-dashed border-border-light rounded-card p-8 text-center cursor-pointer hover:border-primary-blue hover:bg-primary-blue/5 transition-all"
           >
             <input
               ref="fileInput"
@@ -207,10 +186,10 @@
               class="hidden"
             />
             <div
-              class="w-16 h-16 mx-auto mb-4 bg-ios-bg-tertiary rounded-2xl flex items-center justify-center"
+              class="w-16 h-16 mx-auto mb-4 bg-bg-main rounded-2xl flex items-center justify-center"
             >
               <svg
-                class="w-8 h-8 text-ios-text-secondary"
+                class="w-8 h-8 text-text-tertiary"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -218,27 +197,27 @@
                 <path
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  stroke-width="2"
+                  stroke-width="1.5"
                   d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
                 />
               </svg>
             </div>
-            <p class="text-ios-text-secondary font-medium mb-1">
-              点击或拖拽上传图片
+            <p class="text-body text-text-secondary font-medium mb-1">
+              Click or drag to upload images
             </p>
-            <p class="text-ios-text-tertiary text-sm">
-              支持 JPEG、PNG、GIF、WebP 格式，最大 10MB
+            <p class="text-caption text-text-tertiary">
+              Supports JPEG, PNG, GIF, WebP formats, max 10MB
             </p>
           </div>
 
           <div
             v-if="previewImages.length > 0"
-            class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4"
+            class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-4"
           >
             <div
               v-for="(img, index) in previewImages"
               :key="index"
-              class="relative aspect-square rounded-ios overflow-hidden"
+              class="relative aspect-square rounded-card overflow-hidden finance-card"
             >
               <img :src="img.preview" class="w-full h-full object-cover" />
               <div
@@ -246,10 +225,10 @@
               >
                 <button
                   @click="removeImage(index)"
-                  class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-ios active:scale-95 transition-transform"
+                  class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-card active:scale-95 transition-transform"
                 >
                   <svg
-                    class="w-5 h-5 text-ios-gray-700"
+                    class="w-5 h-5 text-text-secondary"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -271,7 +250,7 @@
           <button
             type="submit"
             :disabled="submitting"
-            class="ios-button-primary flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            class="finance-button-primary flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <svg
               v-if="submitting"
@@ -307,11 +286,11 @@
                 d="M5 13l4 4L19 7"
               />
             </svg>
-            {{ submitting ? "保存中..." : "保存" }}
+            {{ submitting ? "Saving..." : "Save" }}
           </button>
         </div>
       </form>
-    </main>
+    </div>
   </div>
 </template>
 
@@ -408,7 +387,7 @@ const handleSubmit = async () => {
     router.push("/");
   } catch (error) {
     console.error("Failed to create entry:", error);
-    alert("保存失败，请重试");
+    alert("Save failed, please try again");
   } finally {
     submitting.value = false;
   }

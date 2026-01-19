@@ -3,76 +3,160 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --bg-main: #f5f6f4;
+    --bg-sidebar: #1f1f1f;
+    --bg-card: #ffffff;
+    --primary-blue: #8faadc;
+    --primary-blue-dark: #7a9bc7;
+    --accent-yellow: #f1d58a;
+    --text-main: #2e2e2e;
+    --text-secondary: #8b8b8b;
+    --text-tertiary: #b8b8b8;
+    --border-light: #e8e8e8;
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.04);
+    --shadow-card-hover: 0 12px 32px rgba(0, 0, 0, 0.08);
+  }
+
   body {
-    @apply bg-ios-bg-primary text-ios-text-primary font-sf antialiased;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    @apply font-sans antialiased;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  
+
   * {
     -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
   }
 }
 
 @layer utilities {
-  .ios-blur {
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+  .finance-card {
+    background-color: var(--bg-card);
+    @apply rounded-card;
+    box-shadow: var(--shadow-card);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
-  
-  .ios-button {
-    @apply px-6 py-3 rounded-ios-lg font-medium transition-all duration-200 active:scale-95;
+
+  .finance-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
   }
-  
-  .ios-button-primary {
-    @apply ios-button bg-ios-blue text-white shadow-ios;
+
+  .finance-card:active {
+    transform: scale(0.98);
   }
-  
-  .ios-button-secondary {
-    @apply ios-button bg-ios-bg-tertiary text-ios-text-primary;
+
+  .finance-button {
+    @apply px-6 py-3 rounded-card font-medium transition-all duration-200 active:scale-95;
   }
-  
-  .ios-card {
-    @apply bg-ios-bg-secondary rounded-ios shadow-ios-card;
+
+  .finance-button-primary {
+    @apply finance-button text-white;
+    background-color: var(--primary-blue);
   }
-  
-  .ios-input {
-    @apply bg-ios-bg-tertiary rounded-ios px-4 py-3 text-ios-text-primary;
-    @apply focus:outline-none focus:ring-2 focus:ring-ios-blue/30;
+
+  .finance-button-primary:hover {
+    background-color: var(--primary-blue-dark);
+  }
+
+  .finance-button-secondary {
+    @apply finance-button text-text-main;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-light);
+  }
+
+  .finance-input {
+    background-color: var(--bg-main);
+    @apply rounded-card px-4 py-3 text-text-main;
+    border: 1px solid var(--border-light);
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-blue/30;
     @apply transition-all duration-200;
   }
-  
-  .ios-separator {
-    @apply h-px bg-ios-separator;
-  }
-  
-  .ios-list-item {
-    @apply px-4 py-3 bg-ios-bg-secondary;
-    @apply active:bg-ios-gray-100 transition-colors duration-150;
+
+  .finance-input:focus {
+    border-color: var(--primary-blue);
   }
 
-  .scrollbar-ios::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+  .finance-sidebar {
+    background-color: var(--bg-sidebar);
   }
 
-  .scrollbar-ios::-webkit-scrollbar-track {
-    @apply bg-ios-bg-primary;
+  .finance-sidebar-item {
+    @apply flex items-center justify-center w-full h-14;
+    color: var(--text-tertiary);
+    @apply transition-all duration-200;
   }
 
-  .scrollbar-ios::-webkit-scrollbar-thumb {
-    @apply bg-ios-gray-400 rounded-full;
+  .finance-sidebar-item:hover {
+    @apply bg-white/10;
+    color: var(--text-main);
   }
 
-  .scrollbar-ios::-webkit-scrollbar-thumb:hover {
-    @apply bg-ios-gray-500;
+  .finance-sidebar-item.active {
+    @apply bg-white/15;
+    color: white;
+  }
+
+  .finance-stat-number {
+    @apply text-number font-semibold;
+    color: var(--text-main);
+  }
+
+  .finance-stat-label {
+    @apply text-caption text-text-secondary;
+    color: var(--text-secondary);
+  }
+
+  .finance-section-title {
+    @apply text-title font-semibold;
+    color: var(--text-main);
+  }
+
+  .finance-body-text {
+    @apply text-body;
+    color: var(--text-main);
+  }
+
+  .finance-caption {
+    @apply text-caption;
+    color: var(--text-secondary);
+  }
+
+  .scrollbar-finance::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-finance::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  .scrollbar-finance::-webkit-scrollbar-thumb {
+    background-color: var(--border-light);
+    border-radius: 3px;
+  }
+
+  .scrollbar-finance::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-tertiary);
   }
 }
 
-@keyframes ios-slide-up {
+@keyframes finance-fade-in {
   from {
     opacity: 0;
-    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes finance-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -80,19 +164,10 @@
   }
 }
 
-@keyframes ios-fade-in {
+@keyframes finance-scale-in {
   from {
     opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes ios-scale-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.96);
   }
   to {
     opacity: 1;
@@ -100,14 +175,49 @@
   }
 }
 
-.animate-ios-slide-up {
-  animation: ios-slide-up 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+@keyframes finance-number-count {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.animate-ios-fade-in {
-  animation: ios-fade-in 0.3s ease-out;
+.animate-finance-fade-in {
+  animation: finance-fade-in 0.4s ease-out;
 }
 
-.animate-ios-scale-in {
-  animation: ios-scale-in 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+.animate-finance-slide-up {
+  animation: finance-slide-up 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-finance-scale-in {
+  animation: finance-scale-in 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-finance-number-count {
+  animation: finance-number-count 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+
+.stagger-5 {
+  animation-delay: 0.5s;
 }

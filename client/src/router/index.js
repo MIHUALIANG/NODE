@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Home from '@/views/Home.vue';
+import Records from '@/views/Records.vue';
 import Editor from '@/views/Editor.vue';
 import Detail from '@/views/Detail.vue';
 
@@ -8,6 +9,11 @@ const routes = [
     path: '/',
     name: 'Home',
     component: Home
+  },
+  {
+    path: '/records',
+    name: 'Records',
+    component: Records
   },
   {
     path: '/editor',

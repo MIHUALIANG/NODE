@@ -3,7 +3,22 @@ export default {
   content: ["./index.html", "./src/**/*.{vue,js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      width: {
+        16: "4rem",
+      },
       colors: {
+        // 金融 Dashboard 颜色体系
+        "bg-main": "#F5F6F4",
+        "bg-sidebar": "#1F1F1F",
+        "bg-card": "#FFFFFF",
+        "primary-blue": "#8FAADC",
+        "primary-blue-dark": "#7A9BC7",
+        "accent-yellow": "#F1D58A",
+        "text-main": "#2E2E2E",
+        "text-secondary": "#8B8B8B",
+        "text-tertiary": "#B8B8B8",
+        "border-light": "#E8E8E8",
+        // 保留 iOS 颜色作为备用
         ios: {
           bg: {
             primary: "#F2F2F7",
@@ -38,34 +53,30 @@ export default {
           separator: "#C6C6C8",
           overlay: "rgba(0, 0, 0, 0.4)",
         },
-        bg: {
-          primary: "#F2F2F7",
-          secondary: "#FFFFFF",
-          tertiary: "#E5E5EA",
-        },
-        text: {
-          primary: "#000000",
-          secondary: "#8E8E93",
-        },
-        accent: {
-          DEFAULT: "#007AFF",
-          hover: "#0051D5",
-        },
       },
       borderRadius: {
+        card: "16px",
+        "card-lg": "24px",
         ios: "12px",
         "ios-lg": "16px",
         "ios-xl": "20px",
       },
       boxShadow: {
+        card: "0 8px 24px rgba(0, 0, 0, 0.04)",
+        "card-hover": "0 12px 32px rgba(0, 0, 0, 0.08)",
         ios: "0 2px 8px rgba(0, 0, 0, 0.08)",
         "ios-card": "0 1px 3px rgba(0, 0, 0, 0.1)",
         "ios-elevated": "0 4px 16px rgba(0, 0, 0, 0.12)",
       },
-      backdropBlur: {
-        ios: "20px",
+      fontSize: {
+        welcome: ["28px", "32px"],
+        number: ["32px", "40px"],
+        title: ["16px", "18px"],
+        body: ["14px", "15px"],
+        caption: "12px",
       },
       fontFamily: {
+        sans: ["Inter", "SF Pro Display", "Poppins", "system-ui", "sans-serif"],
         sf: [
           "-apple-system",
           "BlinkMacSystemFont",
@@ -76,6 +87,14 @@ export default {
           "Arial",
           "sans-serif",
         ],
+      },
+      spacing: {
+        card: "24px",
+        "card-lg": "32px",
+        section: "32px",
+      },
+      backdropBlur: {
+        ios: "20px",
       },
     },
   },
