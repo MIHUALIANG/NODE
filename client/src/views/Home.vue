@@ -5,10 +5,11 @@
         <div class="flex items-center justify-between">
           <div>
             <h1 class="text-welcome font-semibold text-text-main mb-1">
-              Welcome Back
+              Hello,<span class="italic">HHGZ!</span>
             </h1>
-            <p class="text-body text-text-secondary">
-              {{ currentDate }}
+            <p class="text-caption text-text-secondary">
+              What would you like to record today ?
+              <!-- {{ currentDate }} -->
             </p>
           </div>
           <div class="flex items-center gap-3">
@@ -106,14 +107,14 @@
       </div>
 
       <div v-else class="animate-finance-fade-in">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-          <div class="finance-card p-6">
-            <div class="flex items-center justify-between mb-4">
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-4 mb-4">
+          <div class="finance-card p-3">
+            <div class="flex items-center justify-between mb-6">
               <div
-                class="w-12 h-12 rounded-xl bg-primary-blue/10 flex items-center justify-center"
+                class="w-9 h-9 rounded-xl bg-primary-blue/10 flex items-center justify-center"
               >
                 <svg
-                  class="w-6 h-6 text-primary-blue"
+                  class="w-4 h-4 text-primary-blue"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -128,19 +129,24 @@
                 >Total Entries</span
               >
             </div>
-            <div class="finance-stat-number">
-              {{ entries.length }}
+            <div class="flex items-baseline justify-between">
+              <div class="flex items-baseline gap-2">
+                <div class="finance-stat-number text-xl">
+                  {{ entries.length }}
+                </div>
+                <div class="finance-stat-label">Entries</div>
+              </div>
+              <div class="text-3xl animate-cute-wiggle">🎭</div>
             </div>
-            <div class="finance-stat-label mt-1">Entries</div>
           </div>
 
-          <div class="finance-card p-6">
-            <div class="flex items-center justify-between mb-4">
+          <div class="finance-card p-3">
+            <div class="flex items-center justify-between mb-6">
               <div
-                class="w-12 h-12 rounded-xl bg-accent-yellow/20 flex items-center justify-center"
+                class="w-9 h-9 rounded-xl bg-accent-yellow/20 flex items-center justify-center"
               >
                 <svg
-                  class="w-6 h-6 text-accent-yellow"
+                  class="w-4 h-4 text-accent-yellow"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -154,19 +160,24 @@
                 >Today's Entries</span
               >
             </div>
-            <div class="finance-stat-number">
-              {{ todayEntries }}
+            <div class="flex items-baseline justify-between">
+              <div class="flex items-baseline gap-2">
+                <div class="finance-stat-number text-xl">
+                  {{ todayEntries }}
+                </div>
+                <div class="finance-stat-label">Entries</div>
+              </div>
+              <div class="text-3xl animate-cute-heartbeat">🌟</div>
             </div>
-            <div class="finance-stat-label mt-1">Entries</div>
           </div>
 
-          <div class="finance-card p-6">
-            <div class="flex items-center justify-between mb-4">
+          <div class="finance-card p-3">
+            <div class="flex items-center justify-between mb-6">
               <div
-                class="w-12 h-12 rounded-xl bg-primary-blue/10 flex items-center justify-center"
+                class="w-9 h-9 rounded-xl bg-primary-blue/10 flex items-center justify-center"
               >
                 <svg
-                  class="w-6 h-6 text-primary-blue"
+                  class="w-4 h-4 text-primary-blue"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -179,10 +190,24 @@
               </div>
               <span class="text-caption text-text-secondary">Mood Entries</span>
             </div>
-            <div class="finance-stat-number">
-              {{ moodEntries }}
+            <div class="flex items-baseline justify-between">
+              <div class="flex items-baseline gap-2">
+                <div class="finance-stat-number text-xl">
+                  {{ moodEntries }}
+                </div>
+                <div class="finance-stat-label">Entries</div>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <div class="finance-stat-number text-xl">
+                  {{ tiredEntries }}
+                </div>
+                <span class="text-caption text-text-secondary">Tired</span>
+              </div>
             </div>
-            <div class="finance-stat-label mt-1">Entries</div>
+          </div>
+
+          <div class="finance-card p-3 md:col-span-3">
+            <div class="h-full" ref="calendarChart"></div>
           </div>
         </div>
 
@@ -206,19 +231,7 @@
                 Weekly Trend
               </h3>
             </div>
-            <div class="h-64">
-              <Line
-                v-if="weeklyData.labels.length > 0"
-                :data="weeklyData"
-                :options="chartOptions"
-              />
-              <div
-                v-else
-                class="h-full flex items-center justify-center text-text-secondary"
-              >
-                No Data
-              </div>
-            </div>
+            <div class="h-64" ref="weeklyChart"></div>
           </div>
 
           <div class="finance-card p-6">
@@ -241,19 +254,7 @@
                 Mood Distribution
               </h3>
             </div>
-            <div class="h-64">
-              <Doughnut
-                v-if="moodData.labels.length > 0"
-                :data="moodData"
-                :options="doughnutOptions"
-              />
-              <div
-                v-else
-                class="h-full flex items-center justify-center text-text-secondary"
-              >
-                No Data
-              </div>
-            </div>
+            <div class="h-64" ref="moodChart"></div>
           </div>
         </div>
       </div>
@@ -262,37 +263,18 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from "vue";
+import { ref, onMounted, computed, nextTick } from "vue";
 import { useRouter } from "vue-router";
 import { entriesApi } from "@/api/entries";
-import { Line, Doughnut } from "vue-chartjs";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement,
-} from "chart.js";
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  ArcElement,
-);
+import * as echarts from "echarts";
 
 const router = useRouter();
 const entries = ref([]);
 const loading = ref(true);
 const currentDate = ref("");
+const weeklyChart = ref(null);
+const moodChart = ref(null);
+const calendarChart = ref(null);
 
 const todayEntries = computed(() => {
   const today = new Date().toISOString().split("T")[0];
@@ -304,6 +286,10 @@ const moodEntries = computed(() => {
     .length;
 });
 
+const tiredEntries = computed(() => {
+  return entries.value.filter((entry) => entry.mood === "tired").length;
+});
+
 const weeklyData = computed(() => {
   const last7Days = [];
   const counts = [];
@@ -312,7 +298,7 @@ const weeklyData = computed(() => {
     const date = new Date();
     date.setDate(date.getDate() - i);
     const dateStr = date.toISOString().split("T")[0];
-    const dayName = date.toLocaleDateString("zh-CN", { weekday: "short" });
+    const dayName = date.toLocaleDateString("en-US", { weekday: "short" });
 
     last7Days.push(dayName);
     const count = entries.value.filter(
@@ -323,22 +309,7 @@ const weeklyData = computed(() => {
 
   return {
     labels: last7Days,
-    datasets: [
-      {
-        label: "Entries",
-        data: counts,
-        borderColor: "#8FAADC",
-        backgroundColor: "rgba(143, 170, 220, 0.1)",
-        borderWidth: 2,
-        tension: 0.4,
-        fill: true,
-        pointBackgroundColor: "#8FAADC",
-        pointBorderColor: "#fff",
-        pointBorderWidth: 2,
-        pointRadius: 4,
-        pointHoverRadius: 6,
-      },
-    ],
+    data: counts,
   };
 });
 
@@ -375,102 +346,269 @@ const moodData = computed(() => {
 
   return {
     labels,
-    datasets: [
-      {
-        data,
-        backgroundColor: Object.keys(moodCounts).map(
-          (mood) => colors[mood] || "#8FAADC",
-        ),
-        borderWidth: 0,
-      },
-    ],
+    data,
+    colors: Object.keys(moodCounts).map((mood) => colors[mood] || "#8FAADC"),
   };
 });
 
-const chartOptions = {
-  responsive: true,
-  maintainAspectRatio: false,
-  animation: {
-    duration: 1000,
-    easing: "easeInOutQuart",
-  },
-  plugins: {
-    legend: {
-      display: false,
-    },
-    tooltip: {
-      backgroundColor: "rgba(0, 0, 0, 0.8)",
-      padding: 12,
-      titleFont: {
-        size: 14,
+const initWeeklyChart = () => {
+  console.log("initWeeklyChart called", weeklyChart.value);
+  if (weeklyChart.value) {
+    const chart = echarts.init(weeklyChart.value);
+    const option = {
+      tooltip: {
+        trigger: "axis",
+        backgroundColor: "rgba(0, 0, 0, 0.8)",
+        padding: 10,
+        textStyle: {
+          color: "#fff",
+          fontSize: 12,
+        },
+        extraCssText: "min-width: 80px;",
       },
-      bodyFont: {
-        size: 13,
-      },
-      cornerRadius: 8,
-    },
-  },
-  scales: {
-    x: {
       grid: {
-        display: false,
+        left: "3%",
+        right: "4%",
+        bottom: "3%",
+        containLabel: true,
       },
-      ticks: {
-        color: "#8B8B8B",
-        font: {
-          size: 12,
+      xAxis: {
+        type: "category",
+        data: weeklyData.value.labels,
+        axisLine: {
+          show: false,
+        },
+        axisTick: {
+          show: false,
+        },
+        axisLabel: {
+          color: "#8B8B8B",
+          fontSize: 12,
         },
       },
-    },
-    y: {
-      beginAtZero: true,
-      grid: {
-        color: "#E8E8E8",
-      },
-      ticks: {
-        color: "#8B8B8B",
-        font: {
-          size: 12,
+      yAxis: {
+        type: "value",
+        minInterval: 1,
+        splitLine: {
+          lineStyle: {
+            color: "#E8E8E8",
+          },
         },
-        stepSize: 1,
+        axisLabel: {
+          color: "#8B8B8B",
+          fontSize: 12,
+        },
       },
-    },
-  },
+      series: [
+        {
+          name: "Entries",
+          type: "line",
+          data: weeklyData.value.data,
+          smooth: true,
+          lineStyle: {
+            color: "#8FAADC",
+            width: 2,
+          },
+          areaStyle: {
+            color: {
+              type: "linear",
+              x: 0,
+              y: 0,
+              x2: 0,
+              y2: 1,
+              colorStops: [
+                { offset: 0, color: "rgba(143, 170, 220, 0.3)" },
+                { offset: 1, color: "rgba(143, 170, 220, 0.05)" },
+              ],
+            },
+          },
+          itemStyle: {
+            color: "#8FAADC",
+            borderColor: "#fff",
+            borderWidth: 2,
+          },
+        },
+      ],
+    };
+    chart.setOption(option);
+    window.addEventListener("resize", () => chart.resize());
+  }
 };
 
-const doughnutOptions = {
-  responsive: true,
-  maintainAspectRatio: false,
-  animation: {
-    duration: 1000,
-    easing: "easeInOutQuart",
-  },
-  plugins: {
-    legend: {
-      position: "bottom",
-      labels: {
-        padding: 16,
-        color: "#2E2E2E",
-        font: {
-          size: 13,
+const initMoodChart = () => {
+  console.log("initMoodChart called", moodChart.value);
+  if (moodChart.value) {
+    const chart = echarts.init(moodChart.value);
+    const option = {
+      tooltip: {
+        trigger: "item",
+        backgroundColor: "rgba(0, 0, 0, 0.8)",
+        padding: 10,
+        textStyle: {
+          color: "#fff",
+          fontSize: 12,
         },
-        usePointStyle: true,
-        pointStyle: "circle",
+        extraCssText: "min-width: 80px;",
+        position: (point, params, dom, rect, size) => {
+          const x = point[0];
+          const y = point[1];
+          const centerX = size.viewSize[0] / 2;
+          const centerY = size.viewSize[1] / 2;
+          const boxWidth = size.contentSize[0];
+          const boxHeight = size.contentSize[1];
+          const offset = 15;
+
+          let posX, posY;
+
+          if (x < centerX) {
+            posX = x - boxWidth - offset;
+          } else {
+            posX = x + offset;
+          }
+
+          if (y < centerY) {
+            posY = y - boxHeight - offset;
+          } else {
+            posY = y + offset;
+          }
+
+          return [posX, posY];
+        },
       },
-    },
-    tooltip: {
-      backgroundColor: "rgba(0, 0, 0, 0.8)",
-      padding: 12,
-      titleFont: {
-        size: 14,
+      legend: {
+        top: "1%",
+        left: "center",
       },
-      bodyFont: {
-        size: 13,
+      series: [
+        {
+          name: "Mood Distribution",
+          type: "pie",
+          radius: ["30%", "70%"],
+          avoidLabelOverlap: false,
+          itemStyle: {
+            borderRadius: 10,
+            borderColor: "#fff",
+            borderWidth: 6,
+          },
+          label: {
+            show: false,
+            position: "center",
+          },
+          emphasis: {
+            label: {
+              show: true,
+              fontSize: 40,
+              fontWeight: "bold",
+            },
+          },
+          labelLine: {
+            show: false,
+          },
+          data: moodData.value.labels.map((label, index) => ({
+            value: moodData.value.data[index],
+            name: label,
+            itemStyle: {
+              color: moodData.value.colors[index],
+            },
+          })),
+        },
+      ],
+    };
+    chart.setOption(option);
+    window.addEventListener("resize", () => chart.resize());
+  }
+};
+
+const initCalendarChart = () => {
+  if (calendarChart.value) {
+    const chart = echarts.init(calendarChart.value);
+
+    const year = new Date().getFullYear();
+    const startDate = new Date(year, 0, 1);
+    const endDate = new Date(year, 11, 31);
+
+    const data = [];
+    const dateCounts = {};
+
+    entries.value.forEach((entry) => {
+      if (entry.date) {
+        dateCounts[entry.date] = (dateCounts[entry.date] || 0) + 1;
+      }
+    });
+
+    for (
+      let d = new Date(startDate);
+      d <= endDate;
+      d.setDate(d.getDate() + 1)
+    ) {
+      const dateStr = d.toISOString().split("T")[0];
+      const randomValue = Math.floor(Math.random() * 10);
+      // data.push([dateStr, dateCounts[dateStr] || 0]);
+      data.push([dateStr, randomValue]);
+    }
+
+    const option = {
+      visualMap: {
+        show: false,
+        min: 0,
+        max: Math.max(...data.map((item) => item[1]), 1),
+        inRange: {
+          color: ["#F5F6F4", "#8FAADC"],
+        },
       },
-      cornerRadius: 8,
-    },
-  },
-  cutout: "65%",
+      calendar: {
+        range: year,
+        cellSize: ["auto", "auto"],
+        left: "center",
+        right: "auto",
+        top: 15,
+        bottom: 0,
+        itemStyle: {
+          borderWidth: 1,
+          borderColor: "#E8E8E8",
+        },
+        yearLabel: { show: false },
+        monthLabel: {
+          nameMap: [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+          ],
+          fontSize: 8,
+          color: "#8B8B8B",
+          margin: 5,
+          position: "start",
+        },
+        dayLabel: {
+          show: false,
+        },
+        splitLine: {
+          show: true,
+          lineStyle: {
+            color: "#E8E8E8",
+            width: 1,
+          },
+        },
+      },
+      series: {
+        type: "heatmap",
+        coordinateSystem: "calendar",
+        data: data,
+      },
+    };
+
+    chart.setOption(option);
+    window.addEventListener("resize", () => chart.resize());
+  }
 };
 
 onMounted(async () => {
@@ -483,6 +621,12 @@ const loadEntries = async () => {
     loading.value = true;
     const data = await entriesApi.getAll();
     entries.value = data;
+    await nextTick();
+    setTimeout(() => {
+      initWeeklyChart();
+      initMoodChart();
+      initCalendarChart();
+    }, 100);
   } catch (error) {
     console.error("Failed to load entries:", error);
   } finally {

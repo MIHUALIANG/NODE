@@ -122,7 +122,7 @@
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 0 128px;
+  padding: 0 40px 0 100px;
 }
 
 .sidebar {
