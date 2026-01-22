@@ -1,10 +1,9 @@
 <template>
   <span
-    class="mood-tag inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
+    class="mood-tag inline-flex items-center justify-center w-10 h-10 rounded-full"
     :class="moodClass"
   >
-    <span class="text-sm">{{ moodEmoji }}</span>
-    <span class="text-xs">{{ moodLabel }}</span>
+    <span class="text-lg">{{ moodEmoji }}</span>
   </span>
 </template>
 
@@ -22,32 +21,27 @@ const moodConfig = {
   happy: {
     label: "Happy",
     emoji: "😊",
-    class: "bg-primary-blue/10 text-primary-blue",
+    class: "bg-white text-black",
   },
   calm: {
     label: "Calm",
     emoji: "😌",
-    class: "bg-primary-blue/10 text-primary-blue",
+    class: "bg-white text-black",
   },
   sad: {
     label: "Sad",
     emoji: "😢",
-    class: "bg-text-secondary/10 text-text-secondary",
-  },
-  excited: {
-    label: "Excited",
-    emoji: "🎉",
-    class: "bg-accent-yellow/20 text-accent-yellow",
+    class: "bg-black text-white",
   },
   tired: {
     label: "Tired",
     emoji: "😴",
-    class: "bg-text-secondary/10 text-text-secondary",
+    class: "bg-black text-white",
   },
   neutral: {
     label: "Neutral",
     emoji: "😐",
-    class: "bg-text-secondary/10 text-text-secondary",
+    class: "bg-black text-white",
   },
 };
 

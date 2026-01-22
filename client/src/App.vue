@@ -1,8 +1,11 @@
 <template>
-  <div id="app" class="flex h-screen bg-bg-main">
+  <div id="app" class="flex h-screen">
     <div class="flex-1 flex justify-center overflow-auto">
       <div class="app-container">
-        <aside class="sidebar w-16 flex flex-col items-center py-6 z-50">
+        <aside
+          v-if="isLoggedIn"
+          class="sidebar w-16 flex flex-col items-center py-6 z-50"
+        >
           <div class="mb-10">
             <div class="w-16 h-12 rounded-2xl flex items-center justify-center">
               <svg
@@ -21,9 +24,9 @@
 
           <nav class="flex-1 flex flex-col gap-3 w-full px-3">
             <router-link
-              to="/"
+              to="/home"
               class="sidebar-nav-item"
-              :class="{ active: $route.path === '/' }"
+              :class="{ active: $route.path === '/home' }"
             >
               <svg
                 class="w-6 h-6"
@@ -50,7 +53,7 @@
                 stroke-width="1.5"
               >
                 <path
-                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                  d="M19 11H5m14 0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2m14 0V9a2 2 0 0 0-2-2M5 11V9a2 2 0 0 1 2-2m0 0V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M7 7h10"
                 />
               </svg>
             </router-link>
@@ -77,7 +80,7 @@
             </router-link>
           </nav>
 
-          <div class="sidebar-nav-item">
+          <div @click="handleLogout" class="sidebar-nav-item cursor-pointer">
             <svg
               class="w-6 h-6"
               viewBox="0 0 24 24"
@@ -85,10 +88,9 @@
               stroke="currentColor"
               stroke-width="1.5"
             >
-              <circle cx="12" cy="12" r="3" />
-              <path
-                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
-              />
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16,17 21,12 16,7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
             </svg>
           </div>
         </aside>
@@ -103,7 +105,40 @@
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+import { ref, onMounted, onUnmounted, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
+
+const route = useRoute();
+const router = useRouter();
+const isLoggedIn = ref(false);
+
+const checkLoginStatus = () => {
+  isLoggedIn.value = localStorage.getItem("isLoggedIn") === "true";
+};
+
+const handleLogout = () => {
+  localStorage.removeItem("isLoggedIn");
+  localStorage.removeItem("user");
+  router.push("/");
+};
+
+onMounted(() => {
+  checkLoginStatus();
+  window.addEventListener("storage", checkLoginStatus);
+});
+
+watch(
+  () => route.path,
+  () => {
+    checkLoginStatus();
+  },
+);
+
+onUnmounted(() => {
+  window.removeEventListener("storage", checkLoginStatus);
+});
+</script>
 
 <style>
 * {
@@ -160,7 +195,8 @@
   max-width: 1400px;
   margin: 0 auto;
   padding: 32px 40px;
-  min-height: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 .line-clamp-1 {

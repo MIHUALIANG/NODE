@@ -1,10 +1,20 @@
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
 class FileStore {
-  constructor(dataPath) {
+  constructor(dataPath, userId = null) {
     this.dataPath = dataPath;
-    this.ensureDirectoryExists(dataPath);
+    this.userId = userId;
+    this.basePath = userId ? path.join(dataPath, "users", userId) : dataPath;
+    this.ensureDirectoryExists(this.basePath);
+  }
+
+  setUserId(userId) {
+    this.userId = userId;
+    this.basePath = userId
+      ? path.join(this.dataPath, "users", userId)
+      : this.dataPath;
+    this.ensureDirectoryExists(this.basePath);
   }
 
   ensureDirectoryExists(dirPath) {
@@ -15,11 +25,11 @@ class FileStore {
 
   readFile(filePath) {
     try {
-      const fullPath = path.join(this.dataPath, filePath);
-      const data = fs.readFileSync(fullPath, 'utf8');
+      const fullPath = path.join(this.basePath, filePath);
+      const data = fs.readFileSync(fullPath, "utf8");
       return JSON.parse(data);
     } catch (error) {
-      if (error.code === 'ENOENT') {
+      if (error.code === "ENOENT") {
         return null;
       }
       throw error;
@@ -27,12 +37,12 @@ class FileStore {
   }
 
   writeFile(filePath, data) {
-    const fullPath = path.join(this.dataPath, filePath);
+    const fullPath = path.join(this.basePath, filePath);
     const dir = path.dirname(fullPath);
     this.ensureDirectoryExists(dir);
 
-    const tempPath = fullPath + '.tmp';
-    fs.writeFileSync(tempPath, JSON.stringify(data, null, 2), 'utf8');
+    const tempPath = fullPath + ".tmp";
+    fs.writeFileSync(tempPath, JSON.stringify(data, null, 2), "utf8");
     fs.renameSync(tempPath, fullPath);
   }
 
@@ -43,12 +53,12 @@ class FileStore {
   }
 
   exists(filePath) {
-    const fullPath = path.join(this.dataPath, filePath);
+    const fullPath = path.join(this.basePath, filePath);
     return fs.existsSync(fullPath);
   }
 
   deleteFile(filePath) {
-    const fullPath = path.join(this.dataPath, filePath);
+    const fullPath = path.join(this.basePath, filePath);
     if (fs.existsSync(fullPath)) {
       fs.unlinkSync(fullPath);
     }

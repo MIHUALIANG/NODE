@@ -50,12 +50,57 @@
 
       <div
         v-if="loading"
-        class="flex flex-col items-center justify-center py-20"
+        class="flex flex-col items-center justify-center py-20 min-h-[400px]"
       >
-        <div
-          class="w-12 h-12 border-4 border-primary-blue/30 border-t-primary-blue rounded-full animate-spin mb-4"
-        ></div>
-        <div class="text-text-secondary">Loading...</div>
+        <svg class="pl" width="240" height="240" viewBox="0 0 240 240">
+          <circle
+            class="pl__ring pl__ring--a"
+            cx="120"
+            cy="120"
+            r="105"
+            fill="none"
+            stroke="#000"
+            stroke-width="20"
+            stroke-dasharray="0 660"
+            stroke-dashoffset="-330"
+            stroke-linecap="round"
+          ></circle>
+          <circle
+            class="pl__ring pl__ring--b"
+            cx="120"
+            cy="120"
+            r="35"
+            fill="none"
+            stroke="#000"
+            stroke-width="20"
+            stroke-dasharray="0 220"
+            stroke-dashoffset="-110"
+            stroke-linecap="round"
+          ></circle>
+          <circle
+            class="pl__ring pl__ring--c"
+            cx="85"
+            cy="120"
+            r="70"
+            fill="none"
+            stroke="#000"
+            stroke-width="20"
+            stroke-dasharray="0 440"
+            stroke-linecap="round"
+          ></circle>
+          <circle
+            class="pl__ring pl__ring--d"
+            cx="155"
+            cy="120"
+            r="70"
+            fill="none"
+            stroke="#000"
+            stroke-width="20"
+            stroke-dasharray="0 440"
+            stroke-linecap="round"
+          ></circle>
+        </svg>
+        <div class="text-text-secondary mt-4">Loading...</div>
       </div>
 
       <div
@@ -87,121 +132,134 @@
         </p>
         <button
           @click="goToEditor"
-          class="finance-button-primary flex items-center gap-2"
+          class="uiverse-button flex items-center gap-2"
+          data-text="Create First Entry"
         >
-          <svg
-            class="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+          <span class="actual-text">&nbsp;Create First Entry&nbsp;</span>
+          <span aria-hidden="true" class="hover-text"
+            >&nbsp;Create First Entry&nbsp;</span
           >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M12 4v16m8-8H4"
-            />
-          </svg>
-          Create First Entry
         </button>
       </div>
 
       <div v-else class="animate-finance-fade-in">
         <div class="grid grid-cols-1 md:grid-cols-6 gap-4 mb-4">
           <div class="finance-card p-3">
-            <div class="flex items-center justify-between mb-6">
-              <div
-                class="w-9 h-9 rounded-xl bg-primary-blue/10 flex items-center justify-center"
-              >
-                <svg
-                  class="w-4 h-4 text-primary-blue"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <path
-                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                  />
-                </svg>
-              </div>
-              <span class="text-caption text-text-secondary"
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="text-caption text-text-secondary"
+                style="
+                  font-family: inherit;
+                  text-transform: uppercase;
+                  font-weight: bold;
+                "
                 >Total Entries</span
               >
+              <div class="flex items-center justify-center">
+                <img src="/idea.gif" alt="idea" class="w-12 h-12" />
+              </div>
             </div>
             <div class="flex items-baseline justify-between">
               <div class="flex items-baseline gap-2">
                 <div class="finance-stat-number text-xl">
                   {{ entries.length }}
                 </div>
-                <div class="finance-stat-label">Entries</div>
+                <div class="finance-stat-label" style="padding-left: 6px">
+                  Entries
+                </div>
               </div>
-              <div class="text-3xl animate-cute-wiggle">🎭</div>
             </div>
           </div>
 
           <div class="finance-card p-3">
-            <div class="flex items-center justify-between mb-6">
-              <div
-                class="w-9 h-9 rounded-xl bg-accent-yellow/20 flex items-center justify-center"
-              >
-                <svg
-                  class="w-4 h-4 text-accent-yellow"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12,6 12,12 16,14" />
-                </svg>
-              </div>
-              <span class="text-caption text-text-secondary"
+            <div class="flex items-center justify-between mb-4">
+              <span
+                class="text-caption text-text-secondary"
+                style="
+                  font-family: inherit;
+                  text-transform: uppercase;
+                  font-weight: bold;
+                  line-height: 48px;
+                "
                 >Today's Entries</span
               >
+              <!-- <div class="flex items-center justify-center">
+                <img
+                  src="/appointment.gif"
+                  alt="appointment"
+                  class="w-12 h-12"
+                />
+              </div> -->
             </div>
-            <div class="flex items-baseline justify-between">
+            <div class="flex items-center justify-between">
               <div class="flex items-baseline gap-2">
                 <div class="finance-stat-number text-xl">
                   {{ todayEntries }}
                 </div>
-                <div class="finance-stat-label">Entries</div>
+                <div class="finance-stat-label" style="padding-left: 6px">
+                  Entries
+                </div>
               </div>
-              <div class="text-3xl animate-cute-heartbeat">🌟</div>
+              <div class="flex items-center justify-center">
+                <img
+                  src="/appointment.gif"
+                  alt="appointment"
+                  class="w-10 h-10"
+                />
+              </div>
             </div>
           </div>
 
           <div class="finance-card p-3">
-            <div class="flex items-center justify-between mb-6">
-              <div
-                class="w-9 h-9 rounded-xl bg-primary-blue/10 flex items-center justify-center"
+            <div class="flex items-center justify-between mb-0">
+              <span
+                class="text-caption text-text-secondary"
+                style="
+                  font-family: inherit;
+                  text-transform: uppercase;
+                  font-weight: bold;
+                  line-height: 3rem;
+                "
+                >Sad Ratio</span
               >
-                <svg
-                  class="w-4 h-4 text-primary-blue"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <path
-                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                  />
-                </svg>
-              </div>
-              <span class="text-caption text-text-secondary">Mood Entries</span>
+              <span
+                class="text-caption"
+                style="
+                  font-weight: bold;
+                  color: #8faadc;
+                  font-family: inherit;
+                  font-size: 24px;
+                "
+              >
+                {{
+                  entries.length > 0
+                    ? Math.round((sadEntries / entries.length) * 100)
+                    : 0
+                }}%
+              </span>
             </div>
-            <div class="flex items-baseline justify-between">
-              <div class="flex items-baseline gap-2">
-                <div class="finance-stat-number text-xl">
-                  {{ moodEntries }}
-                </div>
-                <div class="finance-stat-label">Entries</div>
+            <div class="mt-0 mb-2">
+              <div class="relative bg-gray-200 rounded-full h-2">
+                <div
+                  class="absolute top-0 left-0 h-2 rounded-full transition-all duration-500"
+                  :style="{
+                    width:
+                      entries.length > 0
+                        ? `${Math.round((sadEntries / entries.length) * 100)}%`
+                        : '0%',
+                    backgroundColor: '#8faadc',
+                  }"
+                ></div>
               </div>
+            </div>
+            <div class="flex items-center justify-between">
               <div class="flex items-baseline gap-2">
                 <div class="finance-stat-number text-xl">
-                  {{ tiredEntries }}
+                  {{ sadEntries }}
                 </div>
-                <span class="text-caption text-text-secondary">Tired</span>
+                <div class="finance-stat-label" style="padding-left: 6px">
+                  Sad / Total
+                </div>
               </div>
             </div>
           </div>
@@ -211,8 +269,8 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-          <div class="finance-card p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-10 gap-2 mb-6">
+          <div class="finance-card p-6 md:col-span-3">
             <div class="flex items-center gap-3 mb-4">
               <div
                 class="w-10 h-10 rounded-xl bg-primary-blue/10 flex items-center justify-center"
@@ -234,7 +292,25 @@
             <div class="h-64" ref="weeklyChart"></div>
           </div>
 
-          <div class="finance-card p-6">
+          <div class="md:col-span-4">
+            <div class="container">
+              <div data-text="EVA-CX" style="--r: -15" class="glass">
+                <img src="/eva-cx.jpg" alt="EVA-CX" class="glass-image" />
+              </div>
+              <div data-text="EVA" style="--r: 5" class="glass">
+                <img src="/eva.jpg" alt="EVA" class="glass-image" />
+              </div>
+              <div data-text="EVA-ZS" style="--r: 25" class="glass">
+                <img src="/eva-zs.jpg" alt="EVA-ZS" class="glass-image" />
+              </div>
+            </div>
+            <div
+              class="h-24 flex items-center justify-center mt-0"
+              ref="lottieContainer"
+            ></div>
+          </div>
+
+          <div class="finance-card p-6 md:col-span-3">
             <div class="flex items-center gap-3 mb-4">
               <div
                 class="w-10 h-10 rounded-xl bg-primary-blue/10 flex items-center justify-center"
@@ -267,6 +343,7 @@ import { ref, onMounted, computed, nextTick } from "vue";
 import { useRouter } from "vue-router";
 import { entriesApi } from "@/api/entries";
 import * as echarts from "echarts";
+import lottie from "lottie-web";
 
 const router = useRouter();
 const entries = ref([]);
@@ -275,6 +352,7 @@ const currentDate = ref("");
 const weeklyChart = ref(null);
 const moodChart = ref(null);
 const calendarChart = ref(null);
+const lottieContainer = ref(null);
 
 const todayEntries = computed(() => {
   const today = new Date().toISOString().split("T")[0];
@@ -290,7 +368,34 @@ const tiredEntries = computed(() => {
   return entries.value.filter((entry) => entry.mood === "tired").length;
 });
 
+const sadEntries = computed(() => {
+  return entries.value.filter((entry) => entry.mood === "sad").length;
+});
+
 const weeklyData = computed(() => {
+  // ===== 数据源切换 =====
+  // 设置为 true 使用随机数据，false 使用实际数据
+  const USE_RANDOM_DATA = true;
+  // ===================
+
+  if (USE_RANDOM_DATA) {
+    const last7Days = [];
+    const randomCounts = [];
+
+    for (let i = 6; i >= 0; i--) {
+      const date = new Date();
+      date.setDate(date.getDate() - i);
+      const dayName = date.toLocaleDateString("en-US", { weekday: "short" });
+      last7Days.push(dayName);
+      randomCounts.push(Math.floor(Math.random() * 10) + 1);
+    }
+
+    return {
+      labels: last7Days,
+      data: randomCounts,
+    };
+  }
+
   const last7Days = [];
   const counts = [];
 
@@ -314,12 +419,49 @@ const weeklyData = computed(() => {
 });
 
 const moodData = computed(() => {
+  // ===== 数据源切换 =====
+  // 设置为 true 使用随机数据，false 使用实际数据
+  const USE_RANDOM_DATA = true;
+  // ===================
+
+  if (USE_RANDOM_DATA) {
+    const moodLabels = {
+      happy: "Happy",
+      calm: "Calm",
+      sad: "Sad",
+      tired: "Tired",
+      neutral: "Neutral",
+    };
+
+    const randomMoods = ["happy", "calm", "sad", "tired", "neutral"];
+    const selectedMoods = randomMoods.slice(
+      0,
+      Math.floor(Math.random() * 3) + 2,
+    );
+
+    const labels = selectedMoods.map((mood) => moodLabels[mood]);
+    const data = selectedMoods.map(() => Math.floor(Math.random() * 10) + 1);
+
+    const colors = {
+      happy: "#8FAADC",
+      calm: "#F1D58A",
+      sad: "#8B8B8B",
+      tired: "#4ECDC4",
+      neutral: "#95E1D3",
+    };
+
+    return {
+      labels,
+      data,
+      colors: selectedMoods.map((mood) => colors[mood]),
+    };
+  }
+
   const moodCounts = {};
   const moodLabels = {
     happy: "Happy",
     calm: "Calm",
     sad: "Sad",
-    excited: "Excited",
     tired: "Tired",
     neutral: "Neutral",
   };
@@ -339,9 +481,8 @@ const moodData = computed(() => {
     happy: "#8FAADC",
     calm: "#F1D58A",
     sad: "#8B8B8B",
-    excited: "#F1D58A",
-    tired: "#B8B8B8",
-    neutral: "#8FAADC",
+    tired: "#4ECDC4",
+    neutral: "#95E1D3",
   };
 
   return {
@@ -369,7 +510,8 @@ const initWeeklyChart = () => {
       grid: {
         left: "3%",
         right: "4%",
-        bottom: "3%",
+        top: "10%",
+        bottom: "5%",
         containLabel: true,
       },
       xAxis: {
@@ -476,14 +618,23 @@ const initMoodChart = () => {
         },
       },
       legend: {
-        top: "1%",
+        top: "0%",
         left: "center",
+        textStyle: {
+          fontSize: 10,
+          color: "#2E2E2E",
+          fontWeight: "normal",
+        },
+        itemGap: 10,
+        itemWidth: 12,
+        itemHeight: 12,
       },
       series: [
         {
           name: "Mood Distribution",
           type: "pie",
           radius: ["30%", "70%"],
+          center: ["50%", "60%"],
           avoidLabelOverlap: false,
           itemStyle: {
             borderRadius: 10,
@@ -523,6 +674,11 @@ const initCalendarChart = () => {
   if (calendarChart.value) {
     const chart = echarts.init(calendarChart.value);
 
+    // ===== 数据源切换 =====
+    // 设置为 true 使用随机数据，false 使用实际数据
+    const USE_RANDOM_DATA = true;
+    // ===================
+
     const year = new Date().getFullYear();
     const startDate = new Date(year, 0, 1);
     const endDate = new Date(year, 11, 31);
@@ -542,9 +698,12 @@ const initCalendarChart = () => {
       d.setDate(d.getDate() + 1)
     ) {
       const dateStr = d.toISOString().split("T")[0];
-      const randomValue = Math.floor(Math.random() * 10);
-      // data.push([dateStr, dateCounts[dateStr] || 0]);
-      data.push([dateStr, randomValue]);
+      if (USE_RANDOM_DATA) {
+        const randomValue = Math.floor(Math.random() * 10);
+        data.push([dateStr, randomValue]);
+      } else {
+        data.push([dateStr, dateCounts[dateStr] || 0]);
+      }
     }
 
     const option = {
@@ -614,6 +773,8 @@ const initCalendarChart = () => {
 onMounted(async () => {
   await loadEntries();
   updateCurrentDate();
+  await nextTick();
+  initLottieAnimation();
 });
 
 const loadEntries = async () => {
@@ -648,4 +809,234 @@ const updateCurrentDate = () => {
 const goToEditor = () => {
   router.push("/editor");
 };
+
+const initLottieAnimation = async () => {
+  if (lottieContainer.value) {
+    const animation = lottie.loadAnimation({
+      container: lottieContainer.value,
+      renderer: "svg",
+      loop: true,
+      autoplay: true,
+      path: "/Send animation.json",
+      width: 150,
+      height: 80,
+    });
+  }
+};
 </script>
+
+<style scoped>
+.container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 70%;
+  width: 100%;
+  overflow: hidden;
+  margin-top: -30px;
+}
+
+.container .glass {
+  position: relative;
+  width: 130px;
+  height: 160px;
+  background: linear-gradient(#fff2, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 15px 15px rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.5s;
+  border-radius: 10px;
+  margin: 0 -30px;
+  backdrop-filter: blur(10px);
+  transform: rotate(calc(var(--r) * 1deg));
+}
+
+.container:hover .glass {
+  transform: rotate(0deg);
+  margin: 0 5px;
+}
+
+.container .glass::before {
+  content: attr(data-text);
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.container .glass svg {
+  font-size: 2.5em;
+  fill: #fff;
+}
+
+.container .glass img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+</style>
+
+<style>
+.uiverse-button {
+  margin: 0;
+  height: auto;
+  background: transparent;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1.5em;
+  font-family: "Arial";
+  position: relative;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 0.5px rgba(142, 136, 136, 0.6);
+  letter-spacing: 1px;
+  min-width: 200px;
+  white-space: nowrap;
+}
+
+.uiverse-button .actual-text {
+  color: transparent;
+}
+
+.uiverse-button .hover-text {
+  position: absolute;
+  box-sizing: border-box;
+  content: attr(data-text);
+  color: #37ff8b;
+  width: 0%;
+  inset: 0;
+  border-right: 6px solid #37ff8b;
+  overflow: hidden;
+  transition: 0.5s;
+  -webkit-text-stroke: 0.5px #37ff8b;
+  white-space: nowrap;
+}
+
+.uiverse-button:hover .hover-text {
+  width: 100%;
+  filter: drop-shadow(0 0 23px #37ff8b);
+}
+
+.pl {
+  width: 6em;
+  height: 6em;
+}
+
+.pl__ring {
+  animation: ringA 2s linear infinite;
+}
+
+.pl__ring--a {
+  stroke: #f42f25;
+}
+
+.pl__ring--b {
+  animation-name: ringB;
+  stroke: #f49725;
+}
+
+.pl__ring--c {
+  animation-name: ringC;
+  stroke: #255ff4;
+}
+
+.pl__ring--d {
+  animation-name: ringD;
+  stroke: #f42582;
+}
+
+@keyframes ringA {
+  from,
+  4% {
+    stroke-dasharray: 0 660;
+    stroke-width: 20;
+    stroke-dashoffset: -330;
+  }
+
+  12% {
+    stroke-dasharray: 60 600;
+    stroke-width: 30;
+    stroke-dashoffset: -335;
+  }
+
+  100% {
+    stroke-dasharray: 60 600;
+    stroke-width: 0;
+    stroke-dashoffset: -124;
+  }
+}
+
+@keyframes ringB {
+  from,
+  4% {
+    stroke-dasharray: 0 220;
+    stroke-width: 20;
+    stroke-dashoffset: -110;
+  }
+
+  12% {
+    stroke-dasharray: 20 200;
+    stroke-width: 30;
+    stroke-dashoffset: -115;
+  }
+
+  100% {
+    stroke-dasharray: 20 200;
+    stroke-width: 0;
+    stroke-dashoffset: -229;
+  }
+}
+
+@keyframes ringC {
+  from,
+  4% {
+    stroke-dasharray: 0 440;
+    stroke-width: 20;
+    stroke-dashoffset: -220;
+  }
+
+  12% {
+    stroke-dasharray: 40 400;
+    stroke-width: 30;
+    stroke-dashoffset: -225;
+  }
+
+  100% {
+    stroke-dasharray: 40 400;
+    stroke-width: 0;
+    stroke-dashoffset: -459;
+  }
+}
+
+@keyframes ringD {
+  from,
+  4% {
+    stroke-dasharray: 0 440;
+    stroke-width: 20;
+    stroke-dashoffset: -220;
+  }
+
+  12% {
+    stroke-dasharray: 40 400;
+    stroke-width: 30;
+    stroke-dashoffset: -225;
+  }
+
+  100% {
+    stroke-dasharray: 40 400;
+    stroke-width: 0;
+    stroke-dashoffset: -459;
+  }
+}
+</style>

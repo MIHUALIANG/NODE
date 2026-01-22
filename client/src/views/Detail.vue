@@ -22,26 +22,18 @@
             </svg>
             Back
           </button>
-          <h1 class="text-title font-semibold text-text-main">Entry Details</h1>
-          <button
-            @click="deleteEntry"
-            class="flex items-center gap-2 text-red-500 hover:text-red-600 transition-colors"
-          >
-            <svg
-              class="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.5"
-                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-              />
-            </svg>
-            Delete
-          </button>
+          <h1 class="text-title font-semibold text-text-main font-opensans">
+            ENTRY DETAIL
+          </h1>
+          <div class="relative w-10">
+            <button @click="deleteEntry" class="button">
+              <svg viewBox="0 0 448 512" class="svgIcon">
+                <path
+                  d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z"
+                ></path>
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -296,7 +288,7 @@ const deleteEntry = async () => {
 
   try {
     await entriesApi.delete(entry.value.id);
-    router.push("/");
+    router.push("/records");
   } catch (error) {
     console.error("Failed to delete entry:", error);
     alert("Delete failed, please try again");
@@ -307,3 +299,64 @@ const goBack = () => {
   router.push("/");
 };
 </script>
+
+<style>
+.button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgb(20, 20, 20);
+  border: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 0px 13px rgba(0, 0, 0, 0.164);
+  cursor: pointer;
+  transition-duration: 0.3s;
+  overflow: hidden;
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.svgIcon {
+  width: 10px;
+  transition-duration: 0.3s;
+}
+
+.svgIcon path {
+  fill: white;
+}
+
+.button:hover {
+  width: 112px;
+  border-radius: 40px;
+  transition-duration: 0.3s;
+  background-color: rgb(255, 69, 69);
+  align-items: center;
+}
+
+.button:hover .svgIcon {
+  width: 40px;
+  transition-duration: 0.3s;
+  transform: translateY(60%);
+}
+
+.button::before {
+  position: absolute;
+  top: -16px;
+  content: "Delete";
+  color: white;
+  transition-duration: 0.3s;
+  font-size: 1px;
+}
+
+.button:hover::before {
+  font-size: 10px;
+  opacity: 1;
+  transform: translateY(24px);
+  transition-duration: 0.3s;
+}
+</style>

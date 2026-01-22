@@ -8,7 +8,7 @@ export default {
       },
       colors: {
         // 金融 Dashboard 颜色体系
-        "bg-main": "#F5F6F4",
+        "bg-main": "#FFFFFF",
         "bg-sidebar": "#1F1F1F",
         "bg-card": "#FFFFFF",
         "primary-blue": "#8FAADC",
@@ -87,6 +87,8 @@ export default {
           "Arial",
           "sans-serif",
         ],
+        roboto: ["Roboto", "system-ui", "sans-serif"],
+        opensans: ["Open Sans", "system-ui", "sans-serif"],
       },
       spacing: {
         card: "24px",
