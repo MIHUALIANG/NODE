@@ -5,7 +5,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h1 class="text-welcome font-semibold text-text-main mb-1">
-              Hello,<span class="italic">HHGZ!</span>
+              Hello,<span class="italic">{{ currentUser }}!</span>
             </h1>
             <p class="text-caption text-text-secondary">
               What would you like to record today ?
@@ -341,7 +341,7 @@
 <script setup>
 import { ref, onMounted, computed, nextTick } from "vue";
 import { useRouter } from "vue-router";
-import { entriesApi } from "@/api/entries";
+import { entriesApi, getCurrentUser } from "@/api/entries";
 import * as echarts from "echarts";
 import lottie from "lottie-web";
 
@@ -353,6 +353,11 @@ const weeklyChart = ref(null);
 const moodChart = ref(null);
 const calendarChart = ref(null);
 const lottieContainer = ref(null);
+
+const currentUser = computed(() => {
+  const user = getCurrentUser();
+  return user ? user.username.toUpperCase() : "GUEST";
+});
 
 const todayEntries = computed(() => {
   const today = new Date().toISOString().split("T")[0];

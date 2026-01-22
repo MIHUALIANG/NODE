@@ -25,7 +25,32 @@
           <h1 class="text-title font-semibold text-text-main font-opensans">
             ENTRY DETAIL
           </h1>
-          <div class="relative w-10">
+          <div class="relative w-10 flex gap-2">
+            <button @click="editEntry" class="button-edit">
+              <svg
+                viewBox="0 0 32 32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                class="svgIcon"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M28.262 5.87c0-1.472-1.194-2.665-2.666-2.665s-2.666 1.193-2.666 2.665c0 1.289 0.916 2.365 2.133 2.612v18.18h1.066v-18.18c1.217-0.247 2.133-1.323 2.133-2.612zM25.596 7.47c-0.882 0-1.599-0.717-1.599-1.599s0.717-1.599 1.599-1.599c0.882 0 1.599 0.717 1.599 1.599s-0.717 1.599-1.599 1.599z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6.937 23.517v-18.18h-1.066v18.18c-1.217 0.247-2.132 1.322-2.132 2.612 0 1.472 1.194 2.666 2.666 2.666s2.666-1.194 2.666-2.666c0-1.29-0.916-2.365-2.133-2.612zM6.404 27.729c-0.882 0-1.599-0.717-1.599-1.599s0.717-1.599 1.599-1.599 1.599 0.717 1.599 1.599-0.717 1.599-1.599 1.599z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M16.533 13.388v-8.050h-1.066v8.050c-1.217 0.247-2.133 1.323-2.133 2.612s0.916 2.365 2.133 2.612v8.050h1.066v-8.050c1.217-0.247 2.133-1.323 2.133-2.612s-0.916-2.365-2.133-2.612zM16 17.599c-0.882 0-1.599-0.717-1.599-1.599s0.717-1.599 1.599-1.599 1.599 0.717 1.599 1.599-0.717 1.599-1.599 1.599z"
+                />
+              </svg>
+            </button>
             <button @click="deleteEntry" class="button">
               <svg viewBox="0 0 448 512" class="svgIcon">
                 <path
@@ -39,12 +64,57 @@
 
       <div
         v-if="loading"
-        class="flex flex-col items-center justify-center py-20"
+        class="flex flex-col items-center justify-center py-20 min-h-[400px]"
       >
-        <div
-          class="w-12 h-12 border-4 border-primary-blue/30 border-t-primary-blue rounded-full animate-spin mb-4"
-        ></div>
-        <div class="text-text-secondary">Loading...</div>
+        <svg class="pl" width="240" height="240" viewBox="0 0 240 240">
+          <circle
+            class="pl__ring pl__ring--a"
+            cx="120"
+            cy="120"
+            r="105"
+            fill="none"
+            stroke="#000"
+            stroke-width="20"
+            stroke-dasharray="0 660"
+            stroke-dashoffset="-330"
+            stroke-linecap="round"
+          ></circle>
+          <circle
+            class="pl__ring pl__ring--b"
+            cx="120"
+            cy="120"
+            r="35"
+            fill="none"
+            stroke="#000"
+            stroke-width="20"
+            stroke-dasharray="0 220"
+            stroke-dashoffset="-110"
+            stroke-linecap="round"
+          ></circle>
+          <circle
+            class="pl__ring pl__ring--c"
+            cx="85"
+            cy="120"
+            r="70"
+            fill="none"
+            stroke="#000"
+            stroke-width="20"
+            stroke-dasharray="0 440"
+            stroke-linecap="round"
+          ></circle>
+          <circle
+            class="pl__ring pl__ring--d"
+            cx="155"
+            cy="120"
+            r="70"
+            fill="none"
+            stroke="#000"
+            stroke-width="20"
+            stroke-dasharray="0 440"
+            stroke-linecap="round"
+          ></circle>
+        </svg>
+        <div class="text-text-secondary mt-4">Loading...</div>
       </div>
 
       <div v-else-if="entry" class="space-y-6">
@@ -281,6 +351,10 @@ const openImage = (image) => {
   window.open(getImageUrl(image), "_blank");
 };
 
+const editEntry = () => {
+  router.push(`/editor/${entry.value.id}`);
+};
+
 const deleteEntry = async () => {
   if (!confirm("Are you sure you want to delete this entry?")) {
     return;
@@ -296,7 +370,7 @@ const deleteEntry = async () => {
 };
 
 const goBack = () => {
-  router.push("/");
+  router.push("/records");
 };
 </script>
 
@@ -321,8 +395,28 @@ const goBack = () => {
   transform: translateY(-50%);
 }
 
+.button-edit {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgb(45, 124, 240);
+  border: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 0px 13px rgba(0, 0, 0, 0.164);
+  cursor: pointer;
+  transition-duration: 0.3s;
+  overflow: hidden;
+  position: absolute;
+  right: 74px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 .svgIcon {
-  width: 10px;
+  width: 20px;
   transition-duration: 0.3s;
 }
 
@@ -338,7 +432,21 @@ const goBack = () => {
   align-items: center;
 }
 
+.button-edit:hover {
+  width: 112px;
+  border-radius: 40px;
+  transition-duration: 0.3s;
+  background-color: rgb(37, 99, 235);
+  align-items: center;
+}
+
 .button:hover .svgIcon {
+  width: 40px;
+  transition-duration: 0.3s;
+  transform: translateY(60%);
+}
+
+.button-edit:hover .svgIcon {
   width: 40px;
   transition-duration: 0.3s;
   transform: translateY(60%);
@@ -353,10 +461,142 @@ const goBack = () => {
   font-size: 1px;
 }
 
+.button-edit::before {
+  position: absolute;
+  top: -16px;
+  content: "Edit";
+  color: white;
+  transition-duration: 0.3s;
+  font-size: 1px;
+}
+
 .button:hover::before {
   font-size: 10px;
   opacity: 1;
   transform: translateY(24px);
   transition-duration: 0.3s;
+}
+
+.button-edit:hover::before {
+  font-size: 10px;
+  opacity: 1;
+  transform: translateY(24px);
+  transition-duration: 0.3s;
+}
+
+.detail-view .finance-card {
+  background-color: #faf9f6;
+}
+
+.pl {
+  width: 6em;
+  height: 6em;
+}
+
+.pl__ring {
+  animation: ringA 2s linear infinite;
+}
+
+.pl__ring--a {
+  stroke: #f42f25;
+}
+
+.pl__ring--b {
+  animation-name: ringB;
+  stroke: #f49725;
+}
+
+.pl__ring--c {
+  animation-name: ringC;
+  stroke: #255ff4;
+}
+
+.pl__ring--d {
+  animation-name: ringD;
+  stroke: #f42582;
+}
+
+@keyframes ringA {
+  from,
+  4% {
+    stroke-dasharray: 0 660;
+    stroke-width: 20;
+    stroke-dashoffset: -330;
+  }
+
+  12% {
+    stroke-dasharray: 60 600;
+    stroke-width: 30;
+    stroke-dashoffset: -335;
+  }
+
+  100% {
+    stroke-dasharray: 60 600;
+    stroke-width: 0;
+    stroke-dashoffset: -124;
+  }
+}
+
+@keyframes ringB {
+  from,
+  4% {
+    stroke-dasharray: 0 220;
+    stroke-width: 20;
+    stroke-dashoffset: -110;
+  }
+
+  12% {
+    stroke-dasharray: 20 200;
+    stroke-width: 30;
+    stroke-dashoffset: -115;
+  }
+
+  100% {
+    stroke-dasharray: 20 200;
+    stroke-width: 0;
+    stroke-dashoffset: -229;
+  }
+}
+
+@keyframes ringC {
+  from,
+  4% {
+    stroke-dasharray: 0 440;
+    stroke-width: 20;
+    stroke-dashoffset: -220;
+  }
+
+  12% {
+    stroke-dasharray: 40 400;
+    stroke-width: 30;
+    stroke-dashoffset: -225;
+  }
+
+  100% {
+    stroke-dasharray: 40 400;
+    stroke-width: 0;
+    stroke-dashoffset: -459;
+  }
+}
+
+@keyframes ringD {
+  from,
+  4% {
+    stroke-dasharray: 0 440;
+    stroke-width: 20;
+    stroke-dashoffset: -220;
+  }
+
+  12% {
+    stroke-dasharray: 40 400;
+    stroke-width: 30;
+    stroke-dashoffset: -225;
+  }
+
+  100% {
+    stroke-dasharray: 40 400;
+    stroke-width: 0;
+    stroke-dashoffset: -459;
+  }
 }
 </style>

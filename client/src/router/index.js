@@ -30,6 +30,12 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
+    path: '/editor/:id',
+    name: 'EditorEdit',
+    component: Editor,
+    meta: { requiresAuth: true }
+  },
+  {
     path: '/entry/:id',
     name: 'Detail',
     component: Detail,

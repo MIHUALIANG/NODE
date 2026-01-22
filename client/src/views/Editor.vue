@@ -26,7 +26,7 @@
             class="text-title font-semibold text-text-main"
             style="text-transform: uppercase"
           >
-            + New Entry
+            {{ isEditMode ? "Edit Entry" : "+ New Entry" }}
           </h1>
           <div class="w-16"></div>
         </div>
@@ -65,11 +65,15 @@
                 >
                   Date
                 </label>
-                <input
+                <el-date-picker
                   v-model="formData.date"
                   type="date"
-                  class="finance-input w-full"
-                  required
+                  format="YYYY-MM-DD"
+                  value-format="YYYY-MM-DD"
+                  placeholder="Select date"
+                  class="custom-date-picker"
+                  size="default"
+                  :clearable="false"
                 />
               </div>
 
@@ -79,15 +83,16 @@
                 >
                   Type
                 </label>
-                <select
+                <el-select
                   v-model="formData.type"
-                  class="finance-input w-full appearance-none cursor-pointer"
+                  class="custom-select"
+                  size="large"
                 >
-                  <option value="note">Note</option>
-                  <option value="thought">Thought</option>
-                  <option value="mood">Mood</option>
-                  <option value="idea">Idea</option>
-                </select>
+                  <el-option value="note" label="Note" />
+                  <el-option value="thought" label="Thought" />
+                  <el-option value="mood" label="Mood" />
+                  <el-option value="idea" label="Idea" />
+                </el-select>
               </div>
 
               <div class="space-y-2 md:col-span-2">
@@ -110,16 +115,7 @@
                 >
                   Mood
                 </label>
-                <select
-                  v-model="formData.mood"
-                  class="finance-input w-full appearance-none cursor-pointer"
-                >
-                  <option value="happy">Happy</option>
-                  <option value="calm">Calm</option>
-                  <option value="sad">Sad</option>
-                  <option value="tired">Tired</option>
-                  <option value="neutral">Neutral</option>
-                </select>
+                <MoodSelector v-model="formData.mood" />
               </div>
             </div>
           </div>
@@ -319,15 +315,21 @@
 </template>
 
 <script setup>
-import { ref, onMounted, nextTick } from "vue";
-import { useRouter } from "vue-router";
+import { ref, onMounted, computed, nextTick } from "vue";
+import { useRouter, useRoute } from "vue-router";
 import { entriesApi, uploadApi } from "@/api/entries";
 import lottie from "lottie-web";
+import MoodSelector from "@/components/MoodSelector.vue";
 
 const router = useRouter();
+const route = useRoute();
 const fileInput = ref(null);
 const confettiContainer = ref(null);
 const showConfetti = ref(false);
+
+const isEditMode = computed(() => {
+  return !!route.params.id;
+});
 
 const formData = ref({
   date: "",
@@ -341,13 +343,40 @@ const previewImages = ref([]);
 const uploadingImages = ref([]);
 const submitting = ref(false);
 
-onMounted(() => {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
-  formData.value.date = `${year}-${month}-${day}`;
+onMounted(async () => {
+  if (isEditMode.value) {
+    await loadEntry();
+  } else {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+    formData.value.date = `${year}-${month}-${day}`;
+  }
 });
+
+const loadEntry = async () => {
+  try {
+    const id = route.params.id;
+    const entry = await entriesApi.getById(id);
+    formData.value = {
+      date: entry.date,
+      title: entry.title || "",
+      content: entry.content,
+      type: entry.type,
+      mood: entry.mood,
+    };
+    previewImages.value = (entry.images || []).map((img) => ({
+      file: null,
+      preview: `/api/images/${img}`,
+      existing: true,
+      path: img,
+    }));
+  } catch (error) {
+    console.error("Failed to load entry:", error);
+    alert("Failed to load entry");
+  }
+};
 
 const triggerFileInput = () => {
   fileInput.value.click();
@@ -386,11 +415,15 @@ const uploadImages = async () => {
   const uploadedPaths = [];
 
   for (const img of previewImages.value) {
-    try {
-      const result = await uploadApi.uploadImage(img.file);
-      uploadedPaths.push(result.path);
-    } catch (error) {
-      console.error("Failed to upload image:", error);
+    if (img.existing) {
+      uploadedPaths.push(img.path);
+    } else {
+      try {
+        const result = await uploadApi.uploadImage(img.file);
+        uploadedPaths.push(result.path);
+      } catch (error) {
+        console.error("Failed to upload image:", error);
+      }
     }
   }
 
@@ -403,18 +436,30 @@ const handleSubmit = async () => {
 
     const images = await uploadImages();
 
-    const payload = {
+    let payload = {
       ...formData.value,
       images,
     };
 
-    console.log("Submitting payload:", payload);
-    await entriesApi.create(payload);
+    if (isEditMode.value) {
+      const existingEntry = await entriesApi.getById(route.params.id);
+      payload = {
+        date: payload.date || existingEntry.date,
+        type: payload.type || existingEntry.type,
+        title: payload.title || existingEntry.title,
+        content: payload.content || existingEntry.content,
+        mood: payload.mood || existingEntry.mood,
+        images: payload.images,
+      };
+      await entriesApi.update(route.params.id, payload);
+    } else {
+      await entriesApi.create(payload);
+    }
 
     playConfetti();
     resetForm();
   } catch (error) {
-    console.error("Failed to create entry:", error);
+    console.error("Failed to save entry:", error);
     alert("Save failed, please try again");
   } finally {
     submitting.value = false;
@@ -422,19 +467,23 @@ const handleSubmit = async () => {
 };
 
 const resetForm = () => {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
+  if (isEditMode.value) {
+    router.push(`/entry/${route.params.id}`);
+  } else {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
 
-  formData.value = {
-    date: `${year}-${month}-${day}`,
-    title: "",
-    content: "",
-    type: "note",
-    mood: "neutral",
-  };
-  previewImages.value = [];
+    formData.value = {
+      date: `${year}-${month}-${day}`,
+      title: "",
+      content: "",
+      type: "note",
+      mood: "neutral",
+    };
+    previewImages.value = [];
+  }
 };
 
 const playConfetti = () => {
@@ -494,5 +543,136 @@ const goBack = () => {
 
 .scrollable-content::-webkit-scrollbar-thumb:hover {
   background: #d1d1d1;
+}
+
+.custom-date-picker {
+  --el-component-size: 40px;
+  width: 100%;
+}
+
+.custom-date-picker :deep(.el-input__wrapper) {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  box-shadow: none;
+  padding: 0 1rem;
+  transition: all 0.2s ease;
+}
+
+.custom-date-picker :deep(.el-input__wrapper:hover),
+.custom-date-picker :deep(.el-input__wrapper.is-focus) {
+  border-color: #2d7cf0;
+  background: #f8fafc;
+}
+
+.custom-date-picker :deep(.el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 2px rgba(45, 124, 240, 0.1);
+}
+
+.custom-date-picker :deep(.el-input__inner) {
+  font-size: 0.875rem;
+  color: #323232;
+  font-weight: 400;
+}
+
+.custom-date-picker :deep(.el-input__prefix),
+.custom-date-picker :deep(.el-input__suffix) {
+  color: #9ca3af;
+}
+
+.custom-select :deep(.el-select__wrapper) {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  box-shadow: none;
+  padding: 0 1rem;
+  transition: all 0.2s ease;
+}
+
+.custom-select :deep(.el-select__wrapper:hover),
+.custom-select :deep(.el-select__wrapper.is-focused) {
+  border-color: #2d7cf0;
+  background: #f8fafc;
+}
+
+.custom-select :deep(.el-select__wrapper.is-focused) {
+  box-shadow: 0 0 0 2px rgba(45, 124, 240, 0.1);
+}
+
+.custom-select :deep(.el-input__inner) {
+  font-size: 0.875rem;
+  color: #323232;
+  font-weight: 400;
+}
+
+.custom-select :deep(.el-select__placeholder) {
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+.custom-select :deep(.el-select__caret) {
+  color: #9ca3af;
+}
+
+.custom-date-picker :deep(.el-picker__popper) {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.custom-date-picker :deep(.el-picker-panel) {
+  background: #ffffff;
+  border-radius: 0.5rem;
+}
+
+.custom-date-picker :deep(.el-date-picker__header-label) {
+  color: #323232;
+  font-weight: 600;
+}
+
+.custom-date-picker :deep(.el-date-picker__header-label:hover) {
+  color: #2d7cf0;
+}
+
+.custom-date-picker :deep(.el-picker-panel__icon-btn) {
+  color: #6b7280;
+}
+
+.custom-date-picker :deep(.el-picker-panel__icon-btn:hover) {
+  color: #2d7cf0;
+}
+
+.custom-date-picker :deep(.el-date-table th) {
+  color: #6b7280;
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+
+.custom-date-picker :deep(.el-date-table td) {
+  color: #323232;
+  font-size: 0.875rem;
+}
+
+.custom-date-picker :deep(.el-date-table td.today .el-date-table-cell__text) {
+  color: #2d7cf0;
+  font-weight: 600;
+}
+
+.custom-date-picker
+  :deep(.el-date-table td.available:hover .el-date-table-cell__text) {
+  background: rgba(45, 124, 240, 0.1);
+  color: #2d7cf0;
+}
+
+.custom-date-picker
+  :deep(.el-date-table td.current:not(.disabled) .el-date-table-cell__text) {
+  background: #2d7cf0;
+  color: #ffffff;
+}
+
+.custom-date-picker
+  :deep(.el-date-table td.disabled .el-date-table-cell__text) {
+  color: #d1d5db;
+  background: #f3f4f6;
 }
 </style>

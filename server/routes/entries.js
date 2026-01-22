@@ -95,6 +95,65 @@ router.post("/", (req, res) => {
   }
 });
 
+router.put("/:id", (req, res) => {
+  try {
+    const { date, type, title, content, images, mood, userId } = req.body;
+
+    if (!userId) {
+      return res.status(400).json({ error: "User ID is required" });
+    }
+
+    const userFileStore = getUserFileStore(userId);
+    const existingEntry = userFileStore.readFile(
+      `entries/${req.params.id}.json`,
+    );
+    if (!existingEntry) {
+      return res.status(404).json({ error: "Entry not found" });
+    }
+
+    const updatedAt = new Date().toISOString();
+
+    const updatedEntry = {
+      id: req.params.id,
+      userId,
+      date: date || existingEntry.date,
+      type: type || existingEntry.type,
+      title: title !== undefined && title !== "" ? title : existingEntry.title,
+      content:
+        content !== undefined && content !== ""
+          ? content
+          : existingEntry.content,
+      images: images !== undefined ? images : existingEntry.images,
+      mood: mood !== undefined ? mood : existingEntry.mood,
+      created_at: existingEntry.created_at,
+      updated_at: updatedAt,
+    };
+
+    userFileStore.writeFile(`entries/${req.params.id}.json`, updatedEntry);
+
+    const index = userFileStore.readFile("index.json") || [];
+    const updatedIndex = index.map((item) => {
+      if (item.id === req.params.id) {
+        return {
+          id: updatedEntry.id,
+          userId: updatedEntry.userId,
+          date: updatedEntry.date,
+          title: updatedEntry.title,
+          type: updatedEntry.type,
+          mood: updatedEntry.mood,
+        };
+      }
+      return item;
+    });
+    userFileStore.writeFile("index.json", updatedIndex);
+
+    res.json(updatedEntry);
+  } catch (error) {
+    console.error("Error updating entry:", error);
+    res.status(500).json({ error: "Failed to update entry" });
+  }
+});
+
 router.delete("/:id", (req, res) => {
   try {
     const { userId } = req.query;

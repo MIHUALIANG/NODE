@@ -50,6 +50,14 @@ export const entriesApi = {
     return api.post("/entries", { ...data, userId: user.id });
   },
 
+  update(id, data) {
+    const user = getCurrentUser();
+    if (!user) {
+      return Promise.reject(new Error("User not logged in"));
+    }
+    return api.put(`/entries/${id}`, { ...data, userId: user.id });
+  },
+
   delete(id) {
     const user = getCurrentUser();
     if (!user) {
