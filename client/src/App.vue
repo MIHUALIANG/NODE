@@ -106,7 +106,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, watch } from "vue";
+import { ref, onMounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
 const route = useRoute();
@@ -114,18 +114,17 @@ const router = useRouter();
 const isLoggedIn = ref(false);
 
 const checkLoginStatus = () => {
-  isLoggedIn.value = localStorage.getItem("isLoggedIn") === "true";
+  isLoggedIn.value = sessionStorage.getItem("isLoggedIn") === "true";
 };
 
 const handleLogout = () => {
-  localStorage.removeItem("isLoggedIn");
-  localStorage.removeItem("user");
+  sessionStorage.removeItem("isLoggedIn");
+  sessionStorage.removeItem("user");
   router.push("/");
 };
 
 onMounted(() => {
   checkLoginStatus();
-  window.addEventListener("storage", checkLoginStatus);
 });
 
 watch(
@@ -134,10 +133,6 @@ watch(
     checkLoginStatus();
   },
 );
-
-onUnmounted(() => {
-  window.removeEventListener("storage", checkLoginStatus);
-});
 </script>
 
 <style>

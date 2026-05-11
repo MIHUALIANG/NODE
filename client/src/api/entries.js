@@ -18,7 +18,7 @@ export const getImageUrl = (imagePath) => {
 };
 
 export const getCurrentUser = () => {
-  const userStr = localStorage.getItem("user");
+  const userStr = sessionStorage.getItem("user");
   if (userStr) {
     return JSON.parse(userStr);
   }

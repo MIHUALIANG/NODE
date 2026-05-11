@@ -224,71 +224,7 @@ export const entriesApi = {
 </template>
 ```
 
-#### 7. Chart.js
-
-**版本**：^4.5.1
-
-**核心特性**：
-
-- 灵活的图表库：支持多种图表类型
-- 响应式设计：自动适应容器大小
-- 动画效果：平滑的过渡动画
-- 插件系统：支持自定义插件
-
-**在项目中的应用**：
-
-```javascript
-import { Chart, registerables } from "chart.js";
-
-Chart.register(...registerables);
-
-const moodChart = ref(null);
-
-const initMoodChart = () => {
-  const ctx = moodChart.value.getContext("2d");
-  new Chart(ctx, {
-    type: "doughnut",
-    data: {
-      labels: ["Happy", "Calm", "Sad", "Excited", "Tired"],
-      datasets: [
-        {
-          data: [
-            happyEntries,
-            calmEntries,
-            sadEntries,
-            excitedEntries,
-            tiredEntries,
-          ],
-          backgroundColor: [
-            "#4ade80",
-            "#4a90e2",
-            "#ff6b6b",
-            "#ffd93d",
-            "#a0aec0",
-          ],
-          borderWidth: 0,
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: {
-          position: "bottom",
-          labels: {
-            color: "#9ca3af",
-            padding: 20,
-            font: { size: 12 },
-          },
-        },
-      },
-    },
-  });
-};
-```
-
-#### 8. ECharts
+#### 7. ECharts
 
 **版本**：^6.0.0
 
@@ -400,7 +336,7 @@ const initCalendarChart = () => {
 };
 ```
 
-#### 9. Lottie-web
+#### 8. Lottie-web
 
 **版本**：^5.13.0
 
@@ -439,62 +375,6 @@ const playConfetti = () => {
     }
   });
 };
-```
-
-#### 10. Vue Chart.js
-
-**版本**：^5.3.3
-
-**核心特性**：
-
-- Chart.js 的 Vue 封装：提供 Vue 组件
-- 响应式更新：自动响应数据变化
-- 类型安全：完整的 TypeScript 支持
-
-**在项目中的应用**：
-
-```vue
-<template>
-  <div class="h-64">
-    <Doughnut :data="chartData" :options="chartOptions" />
-  </div>
-</template>
-
-<script setup>
-import { Doughnut } from "vue-chartjs";
-
-const chartData = {
-  labels: ["Happy", "Calm", "Sad", "Excited", "Tired"],
-  datasets: [
-    {
-      data: [
-        happyEntries.value,
-        calmEntries.value,
-        sadEntries.value,
-        excitedEntries.value,
-        tiredEntries.value,
-      ],
-      backgroundColor: ["#4ade80", "#4a90e2", "#ff6b6b", "#ffd93d", "#a0aec0"],
-      borderWidth: 0,
-    },
-  ],
-};
-
-const chartOptions = {
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-    legend: {
-      position: "bottom",
-      labels: {
-        color: "#9ca3af",
-        padding: 20,
-        font: { size: 12 },
-      },
-    },
-  },
-};
-</script>
 ```
 
 ---

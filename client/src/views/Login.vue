@@ -85,8 +85,8 @@ const handleLogin = async () => {
       loginForm.value.username,
       loginForm.value.password,
     );
-    localStorage.setItem("isLoggedIn", "true");
-    localStorage.setItem("user", JSON.stringify(result.user));
+    sessionStorage.setItem("isLoggedIn", "true");
+    sessionStorage.setItem("user", JSON.stringify(result.user));
     router.push("/home");
   } catch (error) {
     console.error("Login error:", error);
@@ -101,8 +101,8 @@ const handleRegister = async () => {
       registerForm.value.password,
       registerForm.value.email,
     );
-    localStorage.setItem("isLoggedIn", "true");
-    localStorage.setItem("user", JSON.stringify(result.user));
+    sessionStorage.setItem("isLoggedIn", "true");
+    sessionStorage.setItem("user", JSON.stringify(result.user));
     router.push("/home");
   } catch (error) {
     console.error("Register error:", error);
